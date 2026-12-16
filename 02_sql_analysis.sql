@@ -84,7 +84,7 @@ order by risk_flags;
 -- Borrowers with 2+ flags are about 24% of loans but about 67% of defaults.
 
 
--- Q6: If we reject loans with 2 or more risk flags, what do we gain and lose?
+-- Q6a: If we reject loans with 2 or more risk flags, what do we gain and lose?
 
 with flagged as (
 select loan_status,
@@ -107,7 +107,7 @@ from flagged;
 -- Finding: rejecting loans with 2+ risk flags avoids 67.2% of defaults (4,761)
 -- but also rejects 12.0% of good loans (3,046).
 
--- Now, if we reject with 3 or more risk flags.
+-- Q6b: Now, if we reject loans with 3 or more risk flags.
 
 with flagged as (
 select loan_status,
