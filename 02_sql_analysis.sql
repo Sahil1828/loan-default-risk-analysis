@@ -1,23 +1,24 @@
 -- create database LoanDefaultDB;
 use LoanDefaultDB;
 
-
-SELECT *
+-- Preview the data
+SELECT top 10
 FROM credit_risk;
 
--- Q1: Default rate by loan grade
+-- Q1: How does the default rate differ by loan grade?
 
 select loan_grade, sum(loan_status) as defaults, count(*) as total_loans,
 cast(sum(loan_status) * 100.0 / count(*) as decimal(5,2)) as default_rate_pct
 from credit_risk
 group by loan_grade
-order by loan_grade
+order by loan_grade;
 
 -- Finding: default rate climbs from ~10% (grade A) to ~98% (grade G).
 -- Biggest jump is from grade C to D (21% to 59%).
 
 
--- Q2: Default rate by home ownership
+-- Q2: How does the default rate differ by home ownership?
+
 
 select person_home_ownership, sum(loan_status) as defaults, count(*) as total_loans,
 cast(sum(loan_status) * 100.0 / count(*) as decimal(5,2)) as default_rate_pct
